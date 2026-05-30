@@ -121,7 +121,7 @@ def main():
     t.speed(0)  # Максимальна швидкість малювання
     t.hideturtle()  # Ховаємо курсор черепашки
 
-    # Формуємо букет з кількох квітів з різними параметрами (x, y, розмір, колір)
+    # Формуємо букет з кількох квітів
     bouquet = [
         Flower(x=-120, y=-150, size=50, petal_color="red"),
         Flower(x=-40, y=-180, size=65, petal_color="darkviolet"),
@@ -130,47 +130,19 @@ def main():
         Flower(x=0, y=-100, size=40, petal_color="white")
     ]
 
-    # Малюємо кожну квітку з букета
-    for flower in bouquet:
-        flower.draw(t)
+    # Створюю файл output.txt
+    with open("output.txt", "w", encoding="utf-8") as out_file:
+        out_file.write("Початок малювання букета...\n")
 
-    # Залишаємо вікно відкритим до кліку
+        for flower in bouquet:
+            out_file.write(
+                f"Відмальовується квітка: координати ({flower.x}, {flower.y}), колір пелюсток - {flower.petals[0].color}\n")
+            # Малюємо квітку
+            flower.draw(t)
+
+        out_file.write("Букет успішно намальовано!\n")
     screen.exitonclick()
 
 
 if __name__ == "__main__":
-    def main():
-        # Налаштування екрану
-        screen = turtle.Screen()
-        screen.title("Букет квітів")
-        screen.bgcolor("lightcyan")
-
-        t = turtle.Turtle()
-        t.speed(0)  # Максимальна швидкість малювання
-        t.hideturtle()  # Ховаємо курсор черепашки
-
-        # Формуємо букет з кількох квітів з різними параметрами
-        bouquet = [
-            Flower(x=-120, y=-150, size=50, petal_color="red"),
-            Flower(x=-40, y=-180, size=65, petal_color="darkviolet"),
-            Flower(x=40, y=-200, size=55, petal_color="magenta"),
-            Flower(x=120, y=-130, size=45, petal_color="coral"),
-            Flower(x=0, y=-100, size=40, petal_color="white")
-        ]
-
-        print("Початок малювання букета...")
-        for flower in bouquet:
-            # Виводимо інформацію про кожну квітку перед її малюванням
-            print(
-                f"Відмальовується квітка: координати ({flower.x}, {flower.y}), колір пелюсток - {flower.petals[0].color}")
-            flower.draw(t)
-        print("Букет успішно намальовано!")
-        # ======================================
-
-        # Залишаємо вікно відкритим до кліку
-        screen.exitonclick()
-
-
-    # Точка входу в програму залишається максимально простою
-    if __name__ == "__main__":
-        main()
+    main()
